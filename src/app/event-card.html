@@ -1,0 +1,16 @@
+<article class="card" [class.favorite]="isFavorite()">
+  <img [src]="event().imageUrl" [alt]="event().title">
+  <div class="body">
+    <small>{{ event().category | uppercase }}</small>
+    <h2>{{ event().title }}</h2>
+    <p>{{ event().date | date:'mediumDate' }}</p>
+    <p>
+      @if (event().price === 0) { <b>Free</b> }
+      @else { <b>{{ event().price | currency:'TND':'symbol':'1.0-3' }}</b> }
+    </p>
+    <button (click)="favoriteToggled.emit(event().id)">
+      @if (isFavorite()) { ★ Remove from favorites } @else { ☆ Add to favorites }
+    </button>
+    <a [routerLink]="['/events', event().id]">View details</a>
+  </div>
+</article>
